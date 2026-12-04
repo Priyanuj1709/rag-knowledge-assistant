@@ -1,0 +1,11 @@
+# Virtual environment (huge, and anyone can recreate it)
+.venv/
+
+# Python's auto-generated cache files
+__pycache__/
+
+# Secrets like API keys - never upload these
+.env
+
+# The vector database we'll generate - rebuilt from the documents
+chroma_db/
