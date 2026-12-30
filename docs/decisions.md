@@ -24,3 +24,9 @@
 | D20 | The fix uses a general rule with an example from a different topic, not the failing question itself | Writing the test question into the prompt would only memorise the answer and inflate the results |
 | D21 | Ban "according to passage" wording | Customers don't know what a "passage" is |
 | D22 | Keep prompt v2; stop prompt tuning after 2 versions | v2 removed "according to passage" with no regressions; further tuning on 12 questions risks over-fitting | Click-and-collect misreading remains a known failure; its frequency is measured in Step 6 |
+| D23 | Held-out evaluation set of 31 questions in eval/ (not data/), written after tuning | An honest estimate needs questions that played no part in any decision; files in data/ would be indexed | Written by the same author as the documents, so likely easier than real customers' questions |
+| D24 | Automatic keyword scoring plus a manual review of every answer; human-reviewed figures are the headline | Keyword scoring gave a false pass (question 6) | Manual review doesn't scale to large sets |
+| D25 | No changes after the final evaluation; failures documented with proposed fixes | Tuning on the test set would invalidate the results | Known failures remain in this version |
+| D26 | Streamlit for the user interface | A working web app in pure Python; standard for AI demos | Runs on one machine; not built for many simultaneous users |
+| D27 | The app shows the retrieved passages and distances for every answer | Users can check answers themselves; makes failures easy to diagnose | Shows more detail than a real customer would need |
+| D28 | Uploaded files keep only their file name and are saved in data/, then the index is rebuilt | Prevents writing outside the data folder; keeps the index in sync with the documents | Rebuilding re-embeds every document (fine at this size) |
