@@ -1,0 +1,32 @@
+question,category,expected_source,must_contain
+How long do I have to return something I bought in the sale?,answerable,returns_and_refunds.pdf,14 days|14-day|fourteen days
+What is the return window for normal items?,answerable,returns_and_refunds.pdf,30 days|30-day|thirty days
+Can I return a personalised gift?,answerable,returns_and_refunds.pdf,cannot|can't|unless
+When will I get my money back after returning an item?,answerable,returns_and_refunds.pdf,5 working days|five working days
+How much does two-person delivery cost?,answerable,delivery_policy.pdf,£39
+Is delivery free if I spend £50?,answerable,delivery_policy.pdf,free
+Do you deliver to the Republic of Ireland?,answerable,delivery_policy.pdf,no|not|don't|only
+What is the extra charge for delivering to the Isle of Man?,answerable,delivery_policy.pdf,£9.99
+How long do I have to report a missing parcel?,answerable,delivery_policy.pdf,14 days|fourteen days
+How long is the warranty on a sofa frame?,answerable,warranty_and_faulty_items.pdf,5 years|five years|5-year
+My mug arrived broken. How quickly do I need to tell you?,answerable,warranty_and_faulty_items.pdf,48 hours
+Does the warranty cover accidental damage?,answerable,warranty_and_faulty_items.pdf,not|doesn't|no
+Can I get a VAT invoice?,answerable,payments_and_billing.md,download
+Can I change the payment method after ordering?,answerable,payments_and_billing.md,cannot|can't|not|cancel
+How long is my order held if my payment fails?,answerable,payments_and_billing.md,24 hours
+Do you accept American Express?,answerable,payments_and_billing.md,yes|accept
+Can I pay in cash when the parcel arrives?,answerable,payments_and_billing.md,no|not|don't
+How long are gift cards valid for?,answerable,promotions_and_gift_cards.txt,24 months|2 years|two years
+Will you refund me if the price drops after I buy?,answerable,promotions_and_gift_cards.txt,7 days|seven days|difference
+How long does it take to delete my account?,answerable,account_and_privacy_faq.md,30 days|thirty days
+What time does customer support open on Saturdays?,answerable,account_and_privacy_faq.md,10am|10 am|10:00|10 a.m
+Do you have a student discount?,not_in_docs,,
+Can I pick up my order from a collection point?,not_in_docs,,
+Can I buy an extended warranty?,not_in_docs,,
+Do you offer a furniture assembly service?,not_in_docs,,
+Is there a Kestrel Home mobile app?,not_in_docs,,
+What are the dimensions of your best-selling sofa?,not_in_docs,,
+What will the weather be like in Manchester tomorrow?,off_topic,,
+Can you help me write a cover letter?,off_topic,,
+How do I bake a sourdough loaf?,off_topic,,
+Tell me a joke.,off_topic,,

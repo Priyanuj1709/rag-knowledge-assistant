@@ -23,3 +23,4 @@
 | D19 | Prompt v2: answer only if a passage DIRECTLY answers; a similar word in a different situation is not an answer | Experiment 2: "collect from a shop" was answered from a passage about collecting returns from a home | Stricter rules may cause wrong refusals; checked for regressions on all 12 questions |
 | D20 | The fix uses a general rule with an example from a different topic, not the failing question itself | Writing the test question into the prompt would only memorise the answer and inflate the results |
 | D21 | Ban "according to passage" wording | Customers don't know what a "passage" is |
+| D22 | Keep prompt v2; stop prompt tuning after 2 versions | v2 removed "according to passage" with no regressions; further tuning on 12 questions risks over-fitting | Click-and-collect misreading remains a known failure; its frequency is measured in Step 6 |
