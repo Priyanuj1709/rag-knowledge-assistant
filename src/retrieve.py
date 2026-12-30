@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from index import embed_query, get_collection
 
 TOP_K = 3
-MAX_DISTANCE = 1.0   # placeholder: we will set this from the measurements in Step 4b
+MAX_DISTANCE = 0.42   # placeholder: we will set this from the measurements in Step 4b
 
 
 @dataclass
@@ -60,9 +60,11 @@ if __name__ == "__main__":
         print(f"\n=== {group} ===")
         best[group] = []
         for question in questions:
-            top = retrieve(question)[0]
-            best[group].append(top.distance)
-            print(f"  {top.distance:.3f}  {question:45}  -> {top.citation}")
+                results = retrieve(question)
+                top = results[0]
+                best[group].append(top.distance)
+                decision = "answer" if is_relevant(results) else "REFUSE"
+                print(f"  {top.distance:.3f}  {decision:6}  {question:45}  -> {top.citation}")
 
     related = max(best["answered in the documents"])
     off_topic = min(best["completely off-topic"])

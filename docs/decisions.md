@@ -14,3 +14,9 @@
 | D10 | Cosine distance in ChromaDB | Same similarity measure as the Step 1 demo; standard for text embeddings 
 | D11 | The index is rebuilt from scratch on every run (clear, then add) | No duplicates or stale chunks after documents change | Re-embeds everything each time; fine for 31 chunks, slow for very large document sets |
 | D12 | chroma_db/ not committed to Git | It is rebuilt from the documents with one command 
+| D13 | Retrieve the top 3 chunks per question | Enough to cover answers spread over 2 chunks without flooding the LLM with irrelevant text | Answers needing 4+ chunks would be incomplete |
+| D14 | Relevance cut-off MAX_DISTANCE = 0.42 (Experiment 1) | Above all answerable questions (max 0.327), below all off-topic ones (min 0.462); biased towards answering because a wrongly blocked question has no backup | Tuned on 12 questions; cannot catch on-topic questions the documents don't cover |
+| D15 | Off-topic questions (beyond the cut-off) get a fixed reply without calling the LLM | Faster, and impossible to answer wrongly | — |
+| D16 | The LLM signals "not in the documents" with the single word NOT_FOUND; code shows a fixed friendly message | Easy for code to detect and test; consistent wording for customers | The model may answer instead of using the signal word; measured in Experiments 2 and Step 6 |
+| D17 | The LLM cites passage numbers only; code maps them to file names and pages, and ignores invalid numbers | The model cannot invent a source | A cited passage may still not support the claim; checked in Step 6 |
+| D18 | Answers without any valid citation are flagged ("uncited") | An uncited answer cannot be checked against the documents | — |
