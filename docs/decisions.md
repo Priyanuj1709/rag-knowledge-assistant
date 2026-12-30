@@ -16,7 +16,10 @@
 | D12 | chroma_db/ not committed to Git | It is rebuilt from the documents with one command 
 | D13 | Retrieve the top 3 chunks per question | Enough to cover answers spread over 2 chunks without flooding the LLM with irrelevant text | Answers needing 4+ chunks would be incomplete |
 | D14 | Relevance cut-off MAX_DISTANCE = 0.42 (Experiment 1) | Above all answerable questions (max 0.327), below all off-topic ones (min 0.462); biased towards answering because a wrongly blocked question has no backup | Tuned on 12 questions; cannot catch on-topic questions the documents don't cover |
-| D15 | Off-topic questions (beyond the cut-off) get a fixed reply without calling the LLM | Faster, and impossible to answer wrongly | — |
+| D15 | Off-topic questions (beyond the cut-off) get a fixed reply without calling the LLM | Faster, and impossible to answer wrongly |
 | D16 | The LLM signals "not in the documents" with the single word NOT_FOUND; code shows a fixed friendly message | Easy for code to detect and test; consistent wording for customers | The model may answer instead of using the signal word; measured in Experiments 2 and Step 6 |
 | D17 | The LLM cites passage numbers only; code maps them to file names and pages, and ignores invalid numbers | The model cannot invent a source | A cited passage may still not support the claim; checked in Step 6 |
-| D18 | Answers without any valid citation are flagged ("uncited") | An uncited answer cannot be checked against the documents | — |
+| D18 | Answers without any valid citation are flagged ("uncited") | An uncited answer cannot be checked against the documents |
+| D19 | Prompt v2: answer only if a passage DIRECTLY answers; a similar word in a different situation is not an answer | Experiment 2: "collect from a shop" was answered from a passage about collecting returns from a home | Stricter rules may cause wrong refusals; checked for regressions on all 12 questions |
+| D20 | The fix uses a general rule with an example from a different topic, not the failing question itself | Writing the test question into the prompt would only memorise the answer and inflate the results |
+| D21 | Ban "according to passage" wording | Customers don't know what a "passage" is |

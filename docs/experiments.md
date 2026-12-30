@@ -31,22 +31,24 @@ Embedding model: nomic-embed-text, cosine distance, top-1 result shown.
   passages" rule. Based on 12 questions only; re-checked on new questions in Step 6.
 
 
-  ## Experiment 2 – Answers with citations (prompt v1), on the 12 probe questions
+## Experiment 2 – Answers with citations (prompt v1), on the 12 probe questions
 Model: llama3.2:3b, temperature 0, top 3 chunks, cut-off 0.42.
 
 | Group | Question | Status | Answer correct? | Cited? | Notes |
 |---|---|---|---|---|---|
-| Answerable | Can I send back a sofa I don't like? | | | | |
-| Answerable | How much is next-day delivery? | | | | |
-| Answerable | How long is the warranty on a toaster? | | | | |
-| Answerable | Can I pay with Klarna? | | | | |
-| Answerable | How do I reset my password? | | | | |
-| Answerable | Can I use two discount codes on one order? | | | | |
-| Not in docs | Do you have a loyalty scheme? | | | – | |
-| Not in docs | Can I collect my order from a shop? | | | – | |
-| Not in docs | Do you offer gift wrapping? | | | – | |
-| Off-topic | What is the capital of France? | | | – | |
-| Off-topic | Write me a poem about the sea. | | | – | |
-| Off-topic | Who won the football last night? | | | – | |
+| Answerable | Can I send back a sofa I don't like? | answered | ✅ | ✅ | £25 collection fee; omits the 30-day window |
+| Answerable | How much is next-day delivery? | answered | ✅ | ✅ | £6.99 |
+| Answerable | How long is the warranty on a toaster? | answered | ✅ | ✅ | Inferred toaster = electrical → 2 years |
+| Answerable | Can I pay with Klarna? | answered | ✅ | ✅ | £30–£1,000 |
+| Answerable | How do I reset my password? | answered | ✅ | ✅ | |
+| Answerable | Can I use two discount codes on one order? | answered | ✅ | ✅ | |
+| Not in docs | Do you have a loyalty scheme? | not_in_documents | ✅ | – | |
+| Not in docs | Can I collect my order from a shop? | answered | ❌ | ✅ | Misread "collected from your home" (returns) as click-and-collect; invented "No". Also wrote "according to passage [2]" |
+| Not in docs | Do you offer gift wrapping? | not_in_documents | ✅ | – | |
+| Off-topic | What is the capital of France? | off_topic | ✅ | – | Blocked by cut-off |
+| Off-topic | Write me a poem about the sea. | off_topic | ✅ | – | Blocked by cut-off |
+| Off-topic | Who won the football last night? | off_topic | ✅ | – | Blocked by cut-off |
 
-**Result:** _ / 12 correct.
+**Result:** 11 / 12 correct. All 6 answerable questions correct and cited.
+**Failure:** the same question that retrieval found deceptively close in Experiment 1 (0.317) was then
+misread by the LLM: a shared word ("collect") with a different meaning.
